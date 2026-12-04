@@ -1,21 +1,12 @@
-'use client';
-import { useRef } from 'react';
 import Img from '../ui/Img';
-import SectionHeader, { SliderArrows } from '../ui/SectionHeader';
-import useRowScroll from '../../hooks/useRowScroll';
+import SectionHeader from '../ui/SectionHeader';
 
-//dairəvi aktyor şəkilləri horizontal sürüşür
 export default function TopCast({ cast }) {
-  const rowRef = useRef(null);
-  const { canPrev, canNext, scrollPrev, scrollNext } = useRowScroll(rowRef);
-
   return (
     <section className="section">
-      <SectionHeader title="Top Cast">
-        <SliderArrows onPrev={scrollPrev} onNext={scrollNext} canPrev={canPrev} canNext={canNext} />
-      </SectionHeader>
+      <SectionHeader title="Top Cast" />
 
-      <div className="row" ref={rowRef}>
+      <div className="row">
         {cast.map((actor) => (
           <div key={actor.id} className="flex w-[180px] flex-none items-center gap-3">
             <div className="relative h-12 w-12 flex-none overflow-hidden rounded-full bg-surface">
