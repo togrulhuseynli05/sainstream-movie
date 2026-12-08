@@ -4,14 +4,15 @@ import useAuthModal from '../../hooks/useAuthModal';
 import AuthModal from '../auth/AuthModal';
 import LoginModal from '../auth/LoginModal';
 import RegisterModal from '../auth/RegisterModal';
+import ForgotPasswordModal from '../auth/ForgotPasswordModal';
 
 const links = ['Home', 'Discover', 'Movie Release', 'Forum', 'About'];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false); 
-  const [menuOpen, setMenuOpen] = useState(false); 
+  const [scrolled, setScrolled] = useState(false); // aşağı sürüşəndə true
+  const [menuOpen, setMenuOpen] = useState(false); // mobil menyu
   const [active, setActive] = useState('Home');
-  const auth = useAuthModal(); 
+  const auth = useAuthModal(); // Login / Register / Forgot modalının vəziyyəti
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -54,10 +55,20 @@ export default function Navbar() {
       </header>
 
       <AuthModal isOpen={auth.isOpen} onClose={auth.closeModal}>
-        {auth.modalType === 'login' ? (
-          <LoginModal onClose={auth.closeModal} onSwitch={auth.switchToRegister} />
-        ) : (
+        {auth.modalType === 'login' && (
+          <LoginModal
+            onClose={auth.closeModal}
+            onSwitch={auth.switchToRegister}
+            onForgotPassword={auth.switchToForgotPassword}
+          />
+        )}
+
+        {auth.modalType === 'register' && (
           <RegisterModal onClose={auth.closeModal} onSwitch={auth.switchToLogin} />
+        )}
+
+        {auth.modalType === 'forgot' && (
+          <ForgotPasswordModal onClose={auth.closeModal} onBackToLogin={auth.switchToLogin} />
         )}
       </AuthModal>
     </>

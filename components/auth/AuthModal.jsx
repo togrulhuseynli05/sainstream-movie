@@ -58,7 +58,7 @@ export function AuthHeader({ subtitle, onClose }) {
       <span className="logo">
         <span className="logo-mark">SS</span> SaintStream
       </span>
-      <p className="mt-1 text-xs text-gray-400">{subtitle}</p>
+      {subtitle && <p className="mt-1 text-xs text-gray-400">{subtitle}</p>}
     </div>
   );
 }
