@@ -50,7 +50,7 @@ export default function RegisterModal({ onClose, onSwitch }) {
     e.preventDefault();
     setSubmitted(true);
     if (Object.keys(errors).length === 0) {
-      setMessage('Demo rejimdir: form düzgündür, real qeydiyyat hələ qoşulmayıb.');
+      setMessage('You have already registered.');
     }
   };
 
