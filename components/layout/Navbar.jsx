@@ -9,10 +9,10 @@ import ForgotPasswordModal from '../auth/ForgotPasswordModal';
 const links = ['Home', 'Discover', 'Movie Release', 'Forum', 'About'];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false); // aşağı sürüşəndə true
-  const [menuOpen, setMenuOpen] = useState(false); // mobil menyu
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); 
   const [active, setActive] = useState('Home');
-  const auth = useAuthModal(); // Login / Register / Forgot modalının vəziyyəti
+  const auth = useAuthModal(); // Login / Register / Forgot 
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);

@@ -2,20 +2,16 @@
 import { useState } from 'react';
 import { AuthHeader, Field, inputClass } from './AuthModal';
 
-// LoginModal ilə eyni email yoxlaması
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Forgot Password modalı iki mərhələdən ibarətdir:
-// step 1 — email daxil etmək, step 2 — "Check your email" təsdiqi.
-// Modal AuthModal-ın içində açılır, ona görə backdrop və Close düyməsi eyni işləyir.
 export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
-  const [step, setStep] = useState(1); // 1 — email formu, 2 — təsdiq
-  const [email, setEmail] = useState(''); // input-dakı mətn
-  const [enteredEmail, setEnteredEmail] = useState(''); // göndərilmiş email (step 2-də göstərmək üçün)
-  const [touched, setTouched] = useState(false); // input-a toxunulubmu
-  const [submitted, setSubmitted] = useState(false); // düymə basılıbmı
+  const [step, setStep] = useState(1); 
+  const [email, setEmail] = useState(''); 
+  const [enteredEmail, setEnteredEmail] = useState(''); 
+  const [touched, setTouched] = useState(false); 
+  const [submitted, setSubmitted] = useState(false); 
 
-  // Xəta hər render-də email-ə görə hesablanır
+
   let error;
   if (!email.trim()) {
     error = 'Email is required';
@@ -23,31 +19,26 @@ export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
     error = 'Please enter a valid email';
   }
 
-  // Xəta yalnız input-a toxunulanda və ya düymə basılanda görünür
   const showError = touched || submitted ? error : undefined;
-
-  // Düymə yalnız email yazılanda aktiv olur (LoginModal ilə eyni)
   const canSubmit = email.trim() !== '';
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
 
-    // Xəta varsa, növbəti mərhələyə keçmirik
     if (error) return;
 
     setEnteredEmail(email.trim());
     setStep(2);
   };
 
-  // "Resend" linki step 1-ə qaytarır. Email input-da qalır, xəta vəziyyəti sıfırlanır.
   const handleResend = () => {
     setTouched(false);
     setSubmitted(false);
     setStep(1);
   };
 
-  // ----- Mərhələ 2: təsdiq ekranı -----
+
   if (step === 2) {
     return (
       <div>
@@ -86,7 +77,7 @@ export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
     );
   }
 
-  // ----- Mərhələ 1: email formu -----
+
   return (
     <form onSubmit={handleSubmit} noValidate>
       <AuthHeader onClose={onClose} />

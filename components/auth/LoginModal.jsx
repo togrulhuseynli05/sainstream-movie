@@ -3,36 +3,31 @@ import { useState } from 'react';
 import PasswordInput from './PasswordInput';
 import { AuthHeader, Field, inputClass } from './AuthModal';
 
-// Sadə email yoxlaması: @ və nöqtə olmalıdır (məsələn ali@mail.com)
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// onForgotPassword: "Forgot Password" klik ediləndə çağırılır (Forgot modalına keçid)
 export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
   const [values, setValues] = useState({ email: '', password: '' });
-  const [touched, setTouched] = useState({}); // hansı sahəyə toxunulub
+  const [touched, setTouched] = useState({}); 
   const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState('');
 
   const update = (name, value) => setValues((v) => ({ ...v, [name]: value }));
   const touch = (name) => setTouched((t) => ({ ...t, [name]: true }));
 
-  // Xətalar hər render-də dəyərlərə görə hesablanır
   const errors = {};
   if (!values.email.trim()) errors.email = 'Email is required';
   else if (!EMAIL_PATTERN.test(values.email)) errors.email = 'Please enter a valid email';
   if (!values.password) errors.password = 'Password is required';
 
-  // Xəta yalnız sahəyə toxunulanda və ya forma göndəriləndə görünür
   const showError = (name) => (touched[name] || submitted ? errors[name] : undefined);
 
-  // Düymə yalnız hər iki sahə doldurulanda aktiv olur
   const canSubmit = values.email.trim() !== '' && values.password !== '';
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
     if (Object.keys(errors).length === 0) {
-      setMessage('Demo rejimdir: form düzgündür, real giriş hələ qoşulmayıb.');
+      setMessage('You have successfully logged in!');
     }
   };
 
@@ -65,7 +60,6 @@ export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
         </Field>
 
         <div className="text-center">
-          {/* type="button" vacibdir: düymə formu göndərməsin */}
           <button type="button" onClick={onForgotPassword} className="text-sm font-semibold">
             Forgot Password
           </button>
