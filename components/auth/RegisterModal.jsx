@@ -2,10 +2,12 @@
 import { useState } from 'react';
 import PasswordInput from './PasswordInput';
 import { AuthHeader, Field, inputClass, noop } from './AuthModal';
+import useAuth from '../../hooks/useAuth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function RegisterModal({ onClose, onSwitch }) {
+  const { register } = useAuth(); // Firebase qeydiyyat 
   const [values, setValues] = useState({
     username: '',
     email: '',
@@ -15,13 +17,14 @@ export default function RegisterModal({ onClose, onSwitch }) {
   });
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const update = (name, value) => setValues((v) => ({ ...v, [name]: value }));
   const touch = (name) => setTouched((t) => ({ ...t, [name]: true }));
 
-  const errors = {};
 
+  const errors = {};
   const username = values.username.trim();
   if (!username) errors.username = 'Username is required';
   else if (username.length < 3) errors.username = 'Username must be at least 3 characters';
@@ -37,20 +40,31 @@ export default function RegisterModal({ onClose, onSwitch }) {
 
   if (!values.agree) errors.agree = 'You must agree to the terms';
 
-  const showError = (name) => ((touched[name] || submitted) ? errors[name] : undefined);
+  const showError = (name) => (touched[name] || submitted ? errors[name] : undefined);
 
   const canSubmit =
-    values.username.trim() !== '' &&
+    username !== '' &&
     values.email.trim() !== '' &&
     values.password !== '' &&
     values.confirmPassword !== '' &&
-    values.agree;
+    values.agree &&
+    !submitting;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
-    if (Object.keys(errors).length === 0) {
-      setMessage('You have already registered.');
+    setServerError('');
+
+    if (Object.keys(errors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await register(username, values.email.trim(), values.password);
+      onClose(); 
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -67,7 +81,7 @@ export default function RegisterModal({ onClose, onSwitch }) {
             value={values.username}
             onChange={(e) => update('username', e.target.value)}
             onBlur={() => touch('username')}
-            className={inputClass(showError('username'))}
+            className={inputClass(Boolean(showError('username')))}
           />
         </Field>
 
@@ -79,7 +93,7 @@ export default function RegisterModal({ onClose, onSwitch }) {
             value={values.email}
             onChange={(e) => update('email', e.target.value)}
             onBlur={() => touch('email')}
-            className={inputClass(showError('email'))}
+            className={inputClass(Boolean(showError('email')))}
           />
         </Field>
 
@@ -149,11 +163,11 @@ export default function RegisterModal({ onClose, onSwitch }) {
             canSubmit ? 'bg-brand text-white hover:brightness-110' : 'cursor-not-allowed bg-gray-100 text-gray-400'
           }`}
         >
-          Continue
+          {submitting ? 'Creating account...' : 'Continue'}
         </button>
       </div>
 
-      {message && <p className="mt-4 text-center text-sm text-brand">{message}</p>}
+      {serverError && <p className="mt-4 text-center text-sm text-red-500">{serverError}</p>}
 
       <p className="mt-6 text-center text-xs text-gray-400">
         Already have an account?{' '}

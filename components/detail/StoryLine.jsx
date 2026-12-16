@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 
-//"More" tam mətni açır, "Less" yenidən qısaldır.
+
 export default function StoryLine({ text }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -11,7 +11,6 @@ export default function StoryLine({ text }) {
       <p className={`max-w-5xl text-sm leading-relaxed text-gray-300 ${isExpanded ? '' : 'line-clamp-3'}`}>
         {text}
       </p>
-      {/* Düymə mətndən kənarda olmalıdır, çünki line-clamp sonda olan elementi gizlədər */}
       <button className="mt-2 font-semibold text-brand" onClick={() => setIsExpanded((v) => !v)}>
         {isExpanded ? 'Less' : 'More'}
       </button>

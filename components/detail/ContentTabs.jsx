@@ -4,9 +4,9 @@ import EpisodeList from './EpisodeList';
 
 const TABS = ['Episode', 'Universe', 'News', 'Reviews'];
 
-//aktiv tabın altında yaşıl xətt
-export default function ContentTabs({ seasons, episodes }) {
+export default function ContentTabs({ tvId, seasons }) {
   const [activeTab, setActiveTab] = useState('Episode');
+  const hasSeasons = seasons.length > 0;
 
   return (
     <section className="section">
@@ -25,11 +25,13 @@ export default function ContentTabs({ seasons, episodes }) {
       </div>
 
       <div className="pt-8">
-        {activeTab === 'Episode' ? (
-          <EpisodeList seasons={seasons} episodes={episodes} />
+        {activeTab === 'Episode' && (hasSeasons ? (
+          <EpisodeList tvId={tvId} seasons={seasons} />
         ) : (
-          <p className="text-gray-400">Yaxında</p>
-        )}
+          <p className="text-gray-400">Bu məzmun üçün epizod məlumatı yoxdur.</p>
+        ))}
+
+        {activeTab !== 'Episode' && <p className="text-gray-400">Yaxında</p>}
       </div>
     </section>
   );

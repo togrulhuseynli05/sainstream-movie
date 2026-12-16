@@ -1,10 +1,10 @@
 const links = ['Home', 'Discover', 'Influence', 'Release'];
 
 const socials = [
-  { label: 'Instagram', text: 'IG' },
-  { label: 'Facebook', text: 'f' },
-  { label: 'Twitter', text: 't' },
-  { label: 'Google', text: 'G' },
+  { label: 'Instagram', icon: '/icons/instagram.svg' },
+  { label: 'Facebook', icon: '/icons/facebook.svg' },
+  { label: 'Twitter', icon: '/icons/twitter.svg' },
+  { label: 'Google', icon: '/icons/google.svg' },
 ];
 
 export default function Footer() {
@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="social order-1 sm:order-2">
             {socials.map((s) => (
               <a key={s.label} href="#" aria-label={s.label} className="social-icon">
-                {s.text}
+                <img src={s.icon} alt="" className="h-5 w-5" />
               </a>
             ))}
           </div>
@@ -41,7 +41,7 @@ export default function Footer() {
           <a href="#">Term of service</a>
           <a href="#">Language</a>
         </div>
-        <span>© 2023</span>
+        <span>© 2026</span>
       </div>
     </footer>
   );

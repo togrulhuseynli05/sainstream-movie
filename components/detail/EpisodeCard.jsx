@@ -13,7 +13,6 @@ export default function EpisodeCard({ episode }) {
           <p className="line-clamp-2 text-xs text-gray-300">{episode.description}</p>
         </div>
 
-        {/* Progress genişliyi progressPercent-dən gəlir. Tailwind dinamik faizləri bilmədiyi üçün inline style istifadə olunur */}
         <div className="absolute inset-x-4 bottom-3 z-10 flex items-center gap-2 text-xs">
           <span>{episode.watchedDuration}</span>
           <div className="relative h-1 flex-1 rounded-full bg-white/30">

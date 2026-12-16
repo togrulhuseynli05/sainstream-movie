@@ -1,4 +1,3 @@
-// SliderArrows: canPrev/canNext false olanda ox gizlənir (visibility: hidden, yer tutur).
 export function SliderArrows({ onPrev, onNext, canPrev = true, canNext = true }) {
   return (
     <div className="arrows">
