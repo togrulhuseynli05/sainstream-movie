@@ -4,7 +4,6 @@ import Img from '../ui/Img';
 import SectionHeader, { SliderArrows } from '../ui/SectionHeader';
 import { formatDuration } from '../../utils/format';
 
-// Movies On Awards: bir böyük kart, dairəvi keçid (sonuncudan sonra yenidən birinci)
 export default function AwardsSlider({ items }) {
   const [index, setIndex] = useState(0);
   const [inWatchlist, setInWatchlist] = useState(false);

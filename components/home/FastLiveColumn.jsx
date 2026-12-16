@@ -7,11 +7,9 @@ import { detailHref } from '../../utils/links';
 
 const PER_PAGE = 4; 
 
-//Oxlar növbəti/əvvəlki 4-lük qrupa keçir.
 export default function FastLiveColumn({ title, items, live = false }) {
   const [page, setPage] = useState(0);
   const pages = Math.ceil(items.length / PER_PAGE);
-  // slice: massivin bir hissəsini kəsir. Məs. page=1 -> elementlər 4..7
   const visible = items.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
 
   const next = () => setPage((p) => (p + 1) % pages);

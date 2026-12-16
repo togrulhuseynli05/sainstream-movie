@@ -1,40 +1,51 @@
 'use client';
 import { useState } from 'react';
 import { AuthHeader, Field, inputClass } from './AuthModal';
+import useAuth from '../../hooks/useAuth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
-  const [step, setStep] = useState(1); 
-  const [email, setEmail] = useState(''); 
+  const { resetPassword } = useAuth(); // Firebase 
+  const [step, setStep] = useState(1);
+  const [email, setEmail] = useState(''); // input
   const [enteredEmail, setEnteredEmail] = useState(''); 
-  const [touched, setTouched] = useState(false); 
-  const [submitted, setSubmitted] = useState(false); 
-
+  const [touched, setTouched] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   let error;
-  if (!email.trim()) {
-    error = 'Email is required';
-  } else if (!EMAIL_PATTERN.test(email.trim())) {
-    error = 'Please enter a valid email';
-  }
+  if (!email.trim()) error = 'Email is required';
+  else if (!EMAIL_PATTERN.test(email.trim())) error = 'Please enter a valid email';
 
   const showError = touched || submitted ? error : undefined;
-  const canSubmit = email.trim() !== '';
+  const canSubmit = email.trim() !== '' && !submitting;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
+    setServerError('');
 
     if (error) return;
 
-    setEnteredEmail(email.trim());
-    setStep(2);
+    setSubmitting(true);
+    try {
+      await resetPassword(email.trim());
+      setEnteredEmail(email.trim());
+      setStep(2);
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
+
 
   const handleResend = () => {
     setTouched(false);
     setSubmitted(false);
+    setServerError('');
     setStep(1);
   };
 
@@ -45,7 +56,6 @@ export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
         <AuthHeader onClose={onClose} />
 
         <div className="mt-8 flex flex-col items-center text-center">
-          {/* Yaşıl dairədə böyük işarə. text-brand rəngi stroke="currentColor" ilə svg-yə keçir */}
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand/20 text-brand">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <polyline points="20 6 9 17 4 12" />
@@ -107,9 +117,11 @@ export default function ForgotPasswordModal({ onClose, onBackToLogin }) {
             canSubmit ? 'bg-brand text-white hover:brightness-110' : 'cursor-not-allowed bg-gray-100 text-gray-400'
           }`}
         >
-          Send Reset Link
+          {submitting ? 'Sending...' : 'Send Reset Link'}
         </button>
       </div>
+
+      {serverError && <p className="mt-4 text-center text-sm text-red-500">{serverError}</p>}
 
       <p className="mt-6 text-center text-xs text-gray-400">
         Remember your password?{' '}

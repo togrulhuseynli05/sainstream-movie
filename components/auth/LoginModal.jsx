@@ -2,17 +2,21 @@
 import { useState } from 'react';
 import PasswordInput from './PasswordInput';
 import { AuthHeader, Field, inputClass } from './AuthModal';
+import useAuth from '../../hooks/useAuth';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
+  const { login } = useAuth(); // Firebase 
   const [values, setValues] = useState({ email: '', password: '' });
   const [touched, setTouched] = useState({}); 
   const [submitted, setSubmitted] = useState(false);
-  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false); // Firebase cavabı 
+  const [serverError, setServerError] = useState(''); // Firebase xəta mesajı
 
   const update = (name, value) => setValues((v) => ({ ...v, [name]: value }));
   const touch = (name) => setTouched((t) => ({ ...t, [name]: true }));
+
 
   const errors = {};
   if (!values.email.trim()) errors.email = 'Email is required';
@@ -21,13 +25,24 @@ export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
 
   const showError = (name) => (touched[name] || submitted ? errors[name] : undefined);
 
-  const canSubmit = values.email.trim() !== '' && values.password !== '';
+  const canSubmit = values.email.trim() !== '' && values.password !== '' && !submitting;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
-    if (Object.keys(errors).length === 0) {
-      setMessage('You have successfully logged in!');
+    setServerError('');
+
+
+    if (Object.keys(errors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await login(values.email.trim(), values.password);
+      onClose(); 
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -44,7 +59,7 @@ export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
             value={values.email}
             onChange={(e) => update('email', e.target.value)}
             onBlur={() => touch('email')}
-            className={inputClass(showError('email'))}
+            className={inputClass(Boolean(showError('email')))}
           />
         </Field>
 
@@ -60,6 +75,7 @@ export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
         </Field>
 
         <div className="text-center">
+          {/* type="button": düymə formu göndərmir */}
           <button type="button" onClick={onForgotPassword} className="text-sm font-semibold">
             Forgot Password
           </button>
@@ -72,11 +88,11 @@ export default function LoginModal({ onClose, onSwitch, onForgotPassword }) {
             canSubmit ? 'bg-brand text-white hover:brightness-110' : 'cursor-not-allowed bg-gray-100 text-gray-400'
           }`}
         >
-          Login
+          {submitting ? 'Logging in...' : 'Login'}
         </button>
       </div>
 
-      {message && <p className="mt-4 text-center text-sm text-brand">{message}</p>}
+      {serverError && <p className="mt-4 text-center text-sm text-red-500">{serverError}</p>}
 
       <p className="mt-6 text-center text-xs text-gray-400">
         Don&apos;t have an account?{' '}

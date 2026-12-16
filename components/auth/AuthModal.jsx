@@ -19,7 +19,7 @@ export default function AuthModal({ isOpen, onClose, children }) {
 
   if (!isOpen) return null;
 
-  // Yalnız boş fona klik olanda bağlanır. Kartın içinə klik bağlamır.
+
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) onClose();
   };

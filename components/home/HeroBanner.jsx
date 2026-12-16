@@ -3,14 +3,12 @@ import { useEffect, useState } from 'react';
 import Img from '../ui/Img';
 import { formatDuration } from '../../utils/format';
 
-const SLIDE_MS = 5000; // hər slayd 5 saniyə ekranda qalır
+const SLIDE_MS = 5000; 
 
 export default function HeroBanner({ movies }) {
   const [index, setIndex] = useState(0);
   const [inWatchlist, setInWatchlist] = useState(false);
 
-  // Taymer: index dəyişəndə köhnə taymer silinir, yenisi qurulur.
-  // Nöqtəyə klik də index-i dəyişdirir, ona görə sayğac avtomatik sıfırlanır.
   useEffect(() => {
     const timer = setTimeout(() => setIndex((i) => (i + 1) % movies.length), SLIDE_MS);
     return () => clearTimeout(timer);

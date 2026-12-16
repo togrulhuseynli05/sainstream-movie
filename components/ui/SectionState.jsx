@@ -1,4 +1,3 @@
-// {(data) => <Komponent items={data} />}
 export default function SectionState({ state, skeleton = 'mx-[5%] my-10 h-64 rounded-xl', children }) {
   if (state.loading) {
     return <div aria-busy="true" className={`animate-pulse bg-surface ${skeleton}`} />;

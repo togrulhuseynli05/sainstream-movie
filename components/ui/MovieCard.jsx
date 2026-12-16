@@ -2,8 +2,6 @@ import Link from 'next/link';
 import Img from './Img';
 import { detailHref } from '../../utils/links';
 
-// Bir kart. onClick verilməyibsə kart detay səhifəsinə link olur.
-// onClick verilibsə (Featured-də olduğu kimi) kart sadəcə seçilir, naviqasiya olmur.
 export default function MovieCard({ movie, selected = false, onClick }) {
   const info = [movie.seasonLabel, ...movie.genres, movie.type].filter(Boolean).join(' • ');
   const className = `movie-card ${selected ? 'is-selected' : ''}`;
@@ -14,7 +12,9 @@ export default function MovieCard({ movie, selected = false, onClick }) {
         <Img src={movie.posterImage} alt={`${movie.title} posteri`} sizes="220px" />
       </div>
       <div className="movie-card-info">
-        <h3 className="movie-card-title">{movie.title}</h3>
+        <h3 className="movie-card-title" title={movie.title}>
+          {movie.title}
+        </h3>
         <p className="movie-card-meta">
           <span className="star">★</span> {movie.rating} | {info}
         </p>
@@ -24,7 +24,7 @@ export default function MovieCard({ movie, selected = false, onClick }) {
 
   if (!onClick) {
     return (
-      <Link href={detailHref(movie)} className={`${className} block`}>
+      <Link href={detailHref(movie)} className={className}>
         {content}
       </Link>
     );

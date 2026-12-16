@@ -4,30 +4,23 @@ import StoryLine from '../../../components/detail/StoryLine';
 import TopCast from '../../../components/detail/TopCast';
 import ContentTabs from '../../../components/detail/ContentTabs';
 import SimilarMovies from '../../../components/detail/SimilarMovies';
-import { getMovieDetail, movieDetails, similarMovies } from '../../../data/mockData';
-
-// Build zamanı mövcud detal səhifələrinin yolları hazırlanır
-export function generateStaticParams() {
-  return movieDetails.map((m) => ({ type: m.type, id: m.id }));
-}
+import { fetchDetail } from '../../../lib/tmdb';
 
 export default async function DetailPage({ params }) {
   const { type, id } = await params;
-  const detail = getMovieDetail(type, id);
 
+  if (type !== 'movie' && type !== 'series') notFound();
+
+  const detail = await fetchDetail(type, id);
   if (!detail) notFound();
-
-  const similar = detail.similarMovieIds
-    .map((sid) => similarMovies.find((m) => m.id === sid))
-    .filter(Boolean);
 
   return (
     <main>
       <DetailHero detail={detail} />
       <StoryLine text={detail.storyline} />
       <TopCast cast={detail.cast} />
-      <ContentTabs seasons={detail.seasons} episodes={detail.episodes} />
-      <SimilarMovies movies={similar} />
+      <ContentTabs tvId={detail.type === 'series' ? detail.id : null} seasons={detail.seasons} />
+      <SimilarMovies movies={detail.similar} />
     </main>
   );
 }

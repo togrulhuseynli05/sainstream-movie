@@ -4,22 +4,20 @@ import Img from '../ui/Img';
 import MovieCard from '../ui/MovieCard';
 import { formatDuration } from '../../utils/format';
 
-// Featured: kart seçəndə sol məzmun və arxa fon dəyişir. "Read more" açıb-bağlayır.
 export default function FeaturedSection({ movies }) {
   const [selectedId, setSelectedId] = useState(movies[0].id);
-  const [expanded, setExpanded] = useState(false); // təsvir açıqdır?
+  const [expanded, setExpanded] = useState(false);
   const [inWatchlist, setInWatchlist] = useState(false);
 
   const movie = movies.find((m) => m.id === selectedId);
 
   const selectMovie = (id) => {
     setSelectedId(id);
-    setExpanded(false); // yeni film seçəndə mətn yenidən qısa olsun
+    setExpanded(false); 
   };
 
   return (
     <section className="featured">
-      {/* key: film dəyişəndə şəkil yenidən yüklənir */}
       <Img key={movie.id} src={movie.backdropImage} alt="" className="featured-bg" sizes="100vw" />
 
       <div className="featured-left">
